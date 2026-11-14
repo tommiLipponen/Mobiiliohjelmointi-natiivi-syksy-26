@@ -19,6 +19,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,9 +55,13 @@ fun HeartRateLimits(modifier: Modifier = Modifier) {
     // Muunnetaan syötetty merkkijono kokonaisluvuksi; jos syöte ei ole kelvollinen luku, käytetään oletusarvoa 0 (?: oletusarvo-operaattori)
     val age = ageInput.toIntOrNull() ?: 0
 
-    // Lasketaan ylä- ja alasykerajat vain, jos ikä on positiivinen luku (muuten 0)
-    val upper = if (age > 0) (220 - age) * 0.85f else 0
-    val lower = if (age > 0) (220 - age) * 0.65f else 0
+    // Lasketaan ylä- ja alasykerajat vain, jos ikä on positiivinen luku (muuten 0.0f)
+    val upper = if (age > 0) (220 - age) * 0.85f else 0.0f
+    val lower = if (age > 0) (220 - age) * 0.65f else 0.0f
+
+    // Muotoillaan lasketut sykerajat kahden desimaalin tarkkuudelle
+    val upperFormatted = String.format("%.2f", upper)
+    val lowerFormatted = String.format("%.2f", lower)
 
     // Column asettelee sisällä olevat komponentit allekkain pystysuunnassa
     Column(
@@ -67,14 +72,14 @@ fun HeartRateLimits(modifier: Modifier = Modifier) {
         TextField(
             value = ageInput, // Kentässä näytetään tilamuuttujan nykyinen arvo
             onValueChange = { ageInput = it }, // Päivitetään tilamuuttuja, kun käyttäjä kirjoittaa kenttään
-            label = { Text(text = "Age") }, // Kentän otsikkoteksti
+            label = { Text(text = stringResource(R.string.age)) }, // Kentän otsikkoteksti merkkijonoresursseista
             singleLine = true, // Rajoitetaan syöte yhdelle riville
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), // Avataan numeronäppäimistö
             modifier = Modifier.fillMaxWidth() // Venytetään kenttä koko sarakkeen/näytön levyiseksi
         )
-        // Tekstikomponentti, jossa näytetään lasketut ala- ja yläsykerajat
+        // Tekstikomponentti, jossa näytetään muotoillut ala- ja yläsykerajat merkkijonoresurssia käyttäen
         Text(
-            text = "Your heart rate limits are $lower - $upper"
+            text = stringResource(R.string.your_heart_rate_limits_are, lowerFormatted, upperFormatted)
         )
     }
 }
