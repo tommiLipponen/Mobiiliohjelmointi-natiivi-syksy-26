@@ -28,3 +28,4 @@ rootProject.name = "Mobiiliohjelmointi natiivi syksy-26"
 include(":MyFirstTestApplication:app")
 include(":Tavoitesyke:app")
 include(":cost-of-electricity:app")
+include(":Calories:app")
